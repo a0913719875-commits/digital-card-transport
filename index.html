@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>長照交通車 — 數位名片</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, 'PingFang TC', sans-serif;
+    }
+
+    .card {
+      width: 380px;
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border: 1px solid #333;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 1px #e82127;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #e82127, #cc1a1f);
+      padding: 30px 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .logo {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .card-body {
+      padding: 28px;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #222;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #e82127, #ff5a5e);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .person-info h2 {
+      font-size: 18px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .person-info p {
+      font-size: 12px;
+      color: #e82127;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .contacts { display: flex; flex-direction: column; gap: 14px; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      background: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: #e82127;
+      border-color: #e82127;
+    }
+
+    .contact-label {
+      font-size: 10px;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: #ddd;
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      padding: 0 28px 28px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: #e82127;
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #cc1a1f; }
+
+    .btn-secondary {
+      background: #1e1e1e;
+      color: #aaa;
+      border: 1px solid #2a2a2a;
+    }
+
+    .btn-secondary:hover { background: #252525; color: #fff; }
+
+    .services {
+      padding: 0 28px 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="logo">Long-Term Care Transport</div>
+      <div class="company-name">長照交通車<br>專業接送服務</div>
+      <div class="tagline">安全 · 準時 · 貼心</div>
+    </div>
+
+    <div class="card-body">
+      <div class="person">
+        <div class="avatar">🚐</div>
+        <div class="person-info">
+          <h2>您的姓名</h2>
+          <p>長照交通車 服務專員</p>
+        </div>
+      </div>
+
+      <div class="contacts">
+        <a href="tel:0912345678" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">電話預約</div>
+            <div class="contact-value">0912-345-678</div>
+          </div>
+        </a>
+
+        <a href="https://line.me/R/ti/p/@yourline" class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">LINE 聯繫</div>
+            <div class="contact-value">@長照交通車</div>
+          </div>
+        </a>
+
+        <a href="mailto:service@transport.tw" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">service@transport.tw</div>
+          </div>
+        </a>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">服務區域</div>
+            <div class="contact-value">台北 · 新北 · 桃園</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services">
+      <span class="tag">醫院接送</span>
+      <span class="tag">復健往返</span>
+      <span class="tag">輪椅服務</span>
+      <span class="tag">24H預約</span>
+    </div>
+
+    <div class="card-footer">
+      <button class="btn btn-primary" onclick="location.href='tel:0912345678'">立即撥打</button>
+      <button class="btn btn-secondary" onclick="navigator.share ? navigator.share({title:'長照交通車',url:location.href}) : alert('複製網址分享')">分享名片</button>
+    </div>
+  </div>
+</body>
+</html>
